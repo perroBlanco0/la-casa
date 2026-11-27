@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Casa · Chat</title>
+  </head>
+  <body>
+    <header>
+      <h1 data-i18n="chatTitle"></h1>
+      <p class="sub" data-i18n="chatSub"></p>
+      <p><a href="/" data-keep-lang data-i18n="back"></a></p>
+      <p id="estado"></p>
+    </header>
+    <main id="chat"></main>
+    <div class="ejemplos">
+      <button class="ejemplo" data-i18n="ex1"></button>
+      <button class="ejemplo" data-i18n="ex2"></button>
+      <button class="ejemplo" data-i18n="ex3"></button>
+    </div>
+    <form id="form">
+      <input id="input" autocomplete="off" data-i18n-ph="placeholder" />
+      <button data-i18n="send"></button>
+    </form>
+    <footer><span id="stats"></span> · <a href="#" id="traza" data-i18n="trace"></a>
+      <p class="firma"><span data-i18n="by"></span> <a href="https://symbolicengine.tech">Symbolic Engine</a></p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

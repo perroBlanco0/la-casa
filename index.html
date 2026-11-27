@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Casa · Intercom</title>
+  </head>
+  <body class="citofono">
+    <header>
+      <h1 data-i18n="building"></h1>
+      <p class="sub" data-i18n="sub"></p>
+    </header>
+    <main>
+      <button id="hablar" class="hablar" aria-label="Talk">🎤<span data-i18n="talk"></span></button>
+      <p id="escucha" class="escucha" data-i18n="hint"></p>
+      <section id="dialogo"></section>
+    </main>
+    <footer>
+      <div id="privacidad" class="privacidad"></div>
+      <div class="qr">
+        <canvas id="qr"></canvas>
+        <p data-i18n="qr"></p>
+      </div>
+      <p>
+        <a href="/chat.html" data-keep-lang data-i18n="chatLink"></a> ·
+        <a href="#" id="traza" data-i18n="trace"></a>
+      </p>
+      <p class="firma"><span data-i18n="by"></span> <a href="https://symbolicengine.tech">Symbolic Engine</a></p>
+    </footer>
+    <script type="module" src="/src/citofono.js"></script>
+  </body>
+</html>
