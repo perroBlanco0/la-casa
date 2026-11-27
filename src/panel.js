@@ -33,6 +33,7 @@ export function montarPanel() {
   document.querySelector(".wrap").append(el);
   el.querySelectorAll("li").forEach((li) => (filas[li.dataset.k] = li));
   set("ai", "Hybrid inference · PREFER_ON_DEVICE");
+  set("firestore", "southamerica-west1 · ready");
   revisar();
   return el;
 }
