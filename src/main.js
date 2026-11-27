@@ -58,7 +58,7 @@ form.addEventListener("submit", async (e) => {
     espera.classList.remove("pensando");
     espera.innerHTML = `
       <div class="badge ${local ? "local" : "nube"}">${local ? t.onDevice : t.inCloud} · ${r.ms} ms</div>
-      <div>${esc(r.texto).replace(/\n/g, "<br>")}</div>
+      <div>${esc(r.texto).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</div>
       <details><summary>${t.why}</summary>
         <p>${esc(r.motivo)}</p>
         ${local ? `<p>${t.stayed}</p>` : `<p>${t.sent}: <code>${esc(r.enviado)}</code></p>`}
