@@ -1,8 +1,10 @@
 import "./style.css";
-import { estadoNano, prepararNano, preguntar, descargarTraza } from "./ai.js";
+import { estadoNano, prepararNano, preguntar, descargarTraza, contextoChat } from "./ai.js";
+import { config, escucharAvisos, responderAviso } from "./casa.js";
 import { t, aplicarIdioma } from "./i18n.js";
 
 aplicarIdioma();
+const cfg = config();
 const $ = (s) => document.querySelector(s);
 const chat = $("#chat");
 const form = $("#form");
@@ -45,7 +47,7 @@ form.addEventListener("submit", async (e) => {
   burbuja("yo", esc(texto));
   const espera = burbuja("ia pensando", "…");
   try {
-    const r = await preguntar(texto, nano);
+    const r = await preguntar(texto, nano, contextoChat(await cfg));
     const local = r.fuente === "ON_DEVICE";
     stats[local ? "local" : "nube"]++;
     if (local) stats.caracteresProtegidos += r.original.length;
@@ -70,6 +72,29 @@ document.querySelectorAll(".ejemplo").forEach((b) =>
   b.addEventListener("click", () => { input.value = b.textContent; input.focus(); })
 );
 $("#traza").addEventListener("click", (e) => { e.preventDefault(); descargarTraza(); });
+
+// Panel del residente: recibe los avisos del citófono (Firestore) y responde.
+let dejarDeEscuchar = null;
+$("#residente").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const depto = $("#depto").value.trim().toUpperCase();
+  if (!depto) return;
+  dejarDeEscuchar?.();
+  $("#avisos").innerHTML = `<p class="sub">${t.listening2(esc(depto))}</p>`;
+  dejarDeEscuchar = await escucharAvisos(depto, (id) => {
+    const card = document.createElement("div");
+    card.className = "aviso-card";
+    card.innerHTML = `<b>🔔 ${t.visitorAt}</b>
+      <div><button data-ok="1">${t.letIn}</button> <button data-ok="0">${t.decline}</button></div>`;
+    card.querySelectorAll("button").forEach((b) => b.addEventListener("click", async () => {
+      await responderAviso(id, b.dataset.ok === "1");
+      card.innerHTML = t.answered;
+      setTimeout(() => card.remove(), 3000);
+    }));
+    $("#avisos").append(card);
+    navigator.vibrate?.(300);
+  });
+});
 
 refrescarEstado();
 pintarStats();

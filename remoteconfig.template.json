@@ -1,0 +1,21 @@
+{
+  "parameters": {
+    "building_name": {
+      "defaultValue": { "value": "Romero Building" },
+      "valueType": "STRING",
+      "description": "Building name shown on the intercom"
+    },
+    "building_rules": {
+      "defaultValue": {
+        "value": "- Common fees (\"gastos comunes\") are due on the 10th of each month; late payers should contact the building administration to agree on a payment plan.\n- No loud noise between 22:00 and 08:00.\n- The barbecue area and multipurpose room are booked 48 h in advance at the concierge desk.\n- Pets allowed on a leash in common areas.\n- Visitors register at the concierge desk; visitor parking max 4 hours."
+      },
+      "valueType": "STRING",
+      "description": "Building rules the assistant knows. Edit here, no redeploy needed."
+    },
+    "resident_wait_seconds": {
+      "defaultValue": { "value": "45" },
+      "valueType": "NUMBER",
+      "description": "How long the intercom waits for the resident to answer"
+    }
+  }
+}

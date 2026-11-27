@@ -15,11 +15,13 @@ const firebaseConfig = {
   appId: env.VITE_FIREBASE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 
 // App Check con reCAPTCHA Enterprise (clave de sitio pública; localhost está en la lista de dominios).
 const recaptchaKey = env.VITE_RECAPTCHA_KEY;
 if (recaptchaKey) {
+  // En Codespaces (dominio no registrado en reCAPTCHA) se usa un token de depuración registrado en la consola.
+  if (env.DEV && env.VITE_APPCHECK_DEBUG_TOKEN) self.FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN;
   initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaKey), isTokenAutoRefreshEnabled: true });
 }
 
@@ -31,23 +33,22 @@ const modelos = {
   nube: getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD }),
 };
 
-// Prompts en inglés (mejor para Gemini Nano); responde en el idioma de la persona.
-const CONTEXTO = `You are "La Casa", the assistant of a residential building community in Santiago, Chile.
+// Prompts en inglés (mejor para Gemini Nano). Nombre y reglas del edificio vienen de Remote Config.
+export const contextoChat = ({ edificio, reglas }) =>
+  `You are "La Casa", the assistant of the ${edificio}, a residential building in Santiago, Chile.
 Be brief and practical. Building rules:
-- Common fees ("gastos comunes") are due on the 10th of each month; late payers should contact the building administration to agree on a payment plan.
-- No loud noise between 22:00 and 08:00.
-- The barbecue area and multipurpose room are booked 48 h in advance at the concierge desk.
-- Pets allowed on a leash in common areas.
-- Visitors register at the concierge desk; visitor parking max 4 hours.`;
+${reglas}`;
 
-export const CONTEXTO_CITOFONO = `You are the smart intercom at the entrance of the Romero Building (Santiago, Chile).
+export const contextoCitofono = ({ edificio, reglas }) =>
+  `You are the smart intercom at the entrance of the ${edificio} (Santiago, Chile).
 You talk to visitors, couriers and residents at the door. Your reply is read aloud:
 at most 2 short sentences, no lists, no emojis, friendly.
-- If the visitor says which apartment they are visiting: say you will notify the resident and ask them to wait.
+- If the visitor says which apartment they are visiting: say you are notifying the resident right now and ask them to wait.
 - If it is a courier: ask for the apartment number and tell them to leave the package at the concierge desk.
 - NEVER confirm residents' names, whether someone lives here, or whether they are home.
-- Visitor parking: max 4 hours, the license plate is registered at the concierge desk.
-- Emergencies: tell them to call 131 (ambulance), 132 (fire) or 133 (police).`;
+- Emergencies: tell them to call 131 (ambulance), 132 (fire) or 133 (police).
+Building rules:
+${reglas}`;
 
 export async function estadoNano() {
   try {
@@ -63,7 +64,7 @@ export function prepararNano(onProgreso) {
   modelos.auto.initializeDeviceModel?.(onProgreso);
 }
 
-export async function preguntar(texto, nanoDisponible, contexto = CONTEXTO) {
+export async function preguntar(texto, nanoDisponible, contexto) {
   const decision = clasificar(texto);
   let ruta = decision.ruta;
   let enviado = texto;

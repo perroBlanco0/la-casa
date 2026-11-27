@@ -1,9 +1,12 @@
 import "./style.css";
 import QRCode from "qrcode";
-import { estadoNano, prepararNano, preguntar, CONTEXTO_CITOFONO, descargarTraza } from "./ai.js";
+import { estadoNano, prepararNano, preguntar, contextoCitofono, descargarTraza } from "./ai.js";
+import { config, detectarDepto, avisarResidente } from "./casa.js";
 import { t, speechLang, aplicarIdioma } from "./i18n.js";
 
 aplicarIdioma();
+const cfg = config();
+cfg.then((c) => (document.querySelector("h1").textContent = `🏠 ${c.edificio}`));
 const $ = (s) => document.querySelector(s);
 const btn = $("#hablar");
 const escucha = $("#escucha");
@@ -88,7 +91,8 @@ btn.addEventListener("click", async () => {
     if (!texto) { escucha.textContent = t.notHeard; return; }
     linea("visita", `<b>${t.visitor}:</b> ${esc(texto)}`);
     escucha.textContent = t.thinking;
-    const r = await preguntar(texto, nano, CONTEXTO_CITOFONO);
+    const c = await cfg;
+    const r = await preguntar(texto, nano, contextoCitofono(c));
     const local = r.fuente === "ON_DEVICE";
     linea("ia", `
       <span class="badge ${local ? "local" : "nube"}">${local ? t.onDevice : t.inCloud} · ${r.ms} ms</span>
@@ -96,7 +100,17 @@ btn.addEventListener("click", async () => {
       <details><summary>${t.why}</summary><p>${esc(r.motivo)}</p>
       ${local ? `<p>${t.stayed}</p>` : `<p>${t.sent}: <code>${esc(r.enviado)}</code></p>`}</details>`);
     escucha.textContent = "";
+    const depto = detectarDepto(texto);
+    // El aviso sale en paralelo mientras el citófono habla. Solo viaja el número de depto.
+    const aviso = depto ? avisarResidente(depto, c.espera) : null;
     await hablar(r.texto);
+    if (aviso) {
+      escucha.textContent = t.notifying(depto);
+      const res = await aviso;
+      const msg = !res ? t.noAnswer : res.estado === "aceptado" ? t.comeIn : t.notAvailable;
+      linea("ia", `<span class="badge aviso">🔔 ${t.resident} ${esc(depto)}</span><div>${msg}</div>`);
+      await hablar(msg);
+    }
     escucha.textContent = t.again;
   } catch (err) {
     escucha.textContent = `${t.error}: ${err.message}`;

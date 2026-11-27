@@ -42,3 +42,9 @@ footer a { color: var(--muted); }
 .firma { font-size: 12px; color: var(--muted); }
 .idioma { position: absolute; top: 16px; right: 16px; font-size: 13px; color: var(--muted); }
 body { position: relative; }
+.residente { margin: 8px 0; }
+.residente input { max-width: 220px; }
+.aviso-card { background: #fff4d6; color: #1d1d1b; padding: 12px; border-radius: 12px; margin: 6px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; animation: pulso 1s 3; }
+.aviso-card button { border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; background: var(--local); color: #fff; }
+.aviso-card button[data-ok="0"] { background: #8a8a85; }
+.badge.aviso { background: #c98a00; }

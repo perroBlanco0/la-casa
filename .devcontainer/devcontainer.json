@@ -1,0 +1,17 @@
+{
+  "name": "La Casa",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm ci && npm install -g firebase-tools @anthropic-ai/claude-code",
+  "forwardPorts": [5173],
+  "portsAttributes": { "5173": { "label": "La Casa (vite)", "onAutoForward": "openBrowser" } },
+  "secrets": {
+    "VITE_FIREBASE_API_KEY": { "description": "Firebase web app config" },
+    "VITE_FIREBASE_AUTH_DOMAIN": { "description": "Firebase web app config" },
+    "VITE_FIREBASE_PROJECT_ID": { "description": "Firebase web app config" },
+    "VITE_FIREBASE_STORAGE_BUCKET": { "description": "Firebase web app config" },
+    "VITE_FIREBASE_MESSAGING_SENDER_ID": { "description": "Firebase web app config" },
+    "VITE_FIREBASE_APP_ID": { "description": "Firebase web app config" },
+    "VITE_RECAPTCHA_KEY": { "description": "reCAPTCHA Enterprise site key (App Check)" },
+    "VITE_APPCHECK_DEBUG_TOKEN": { "description": "App Check debug token registered in the Firebase console (for *.app.github.dev)" }
+  }
+}

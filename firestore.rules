@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Avisos del citófono al residente. Requiere sesión anónima (Firebase Auth).
+    match /avisos/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['depto', 'hora', 'estado'])
+        && request.resource.data.depto is string && request.resource.data.depto.size() <= 8
+        && request.resource.data.estado == 'pendiente';
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'respuesta'])
+        && request.resource.data.estado in ['aceptado', 'rechazado'];
+    }
+  }
+}
