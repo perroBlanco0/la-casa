@@ -1,6 +1,6 @@
 # La Casa — a building intercom whose AI decides where it thinks
 
-**Live demo:** https://fir-ai-logic-29faf.web.app · Built for **#BuildHybridAI** with **Firebase AI Logic** · by [Symbolic Engine](https://symbolicengine.tech)
+**Live demo:** https://fir-ai-logic-29faf.web.app · Built for **#BuildHybridAI** with **Firebase AI Logic**
 
 A visitor walks up to the building door and talks to a screen. A resident asks about their overdue fees. Both conversations are full of personal data: apartment numbers, national IDs (RUT), license plates, debts, health. **La Casa routes every request before it leaves the browser:**
 

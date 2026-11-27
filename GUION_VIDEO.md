@@ -10,7 +10,7 @@ Graba la pantalla en Chrome **con Gemini Nano activo** en https://fir-ai-logic-2
 | 1:20–1:50 | Chat: botón *"Write an announcement about the water outage on Thursday"* | **☁️ In the cloud**. "Long writing task, no personal data → cloud Gemini through Firebase AI Logic." |
 | 1:50–2:15 | Chat: botón del ejemplo con RUT y deuda, en un equipo **sin** Nano | "No Nano on this device? Personal data is masked before it goes to the cloud" → muestra `[APARTMENT]`, `[NATIONAL ID]` en "Sent". |
 | 2:15–2:35 | Escanea el QR con el celular | "Visitors can use their own phone." |
-| 2:35–2:55 | "Download decision trace" y muestra el JSON | "Every decision is auditable: rule, where it ran, a hash — never the text. App Check enforced. Built by Symbolic Engine." |
+| 2:35–2:55 | "Download decision trace" y muestra el JSON | "Every decision is auditable: rule, where it ran, a hash — never the text. App Check enforced. Built with Firebase AI Logic." |
 | 2:55–3:00 | URL + repo | — |
 
 **Antes de grabar:** `chrome://on-device-internals` debe mostrar el modelo listo; si no, las escenas 🔒 saldrán ☁️.

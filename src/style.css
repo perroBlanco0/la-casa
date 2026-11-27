@@ -1,50 +1,90 @@
-:root { --bg: #f6f5f2; --fg: #1d1d1b; --card: #fff; --local: #1f7a4d; --nube: #2a5db0; --muted: #6b6b66; }
-@media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ecebe6; --card: #222220; --muted: #9a9a94; } }
+/* Estilo inspirado en Firebase: ámbar/naranja, superficies Material, Roboto. */
+:root {
+  --amber: #ffca28; --orange: #ff8f00; --coral: #f4511e; --navy: #1a2b47;
+  --bg: #fff8ec; --fg: #1f1f1f; --card: #ffffff; --line: #f1e4cc; --muted: #5f6368;
+  --local: #188038; --nube: #1a73e8; --aviso: #e37400;
+  --shadow: 0 1px 2px rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181f; --fg: #e8eaed; --card: #1f252e; --line: #2c333d; --muted: #9aa0a6; --local: #34a853; --nube: #8ab4f8; }
+}
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 760px; padding: 16px; font: 16px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; min-height: 100vh; }
-h1 { margin: 0; }
+body {
+  margin: 0 auto; max-width: 760px; padding: 16px; min-height: 100vh;
+  font: 16px/1.5 Roboto, "Google Sans", system-ui, sans-serif;
+  background: var(--bg); color: var(--fg); display: flex; flex-direction: column; position: relative;
+}
+body::before { /* franja con el degradado de Firebase */
+  content: ""; position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 10;
+  background: linear-gradient(90deg, var(--amber), var(--orange) 50%, var(--coral));
+}
+header { padding-top: 12px; }
+h1 { margin: 0; font-weight: 500; letter-spacing: -.5px; }
+h1::after { content: "La Casa"; display: block; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+a { color: var(--orange); }
 .sub, #estado, footer { color: var(--muted); font-size: 14px; }
+.idioma { position: absolute; top: 20px; right: 16px; font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; background: var(--card); }
+
+/* Chat */
 #chat { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 0; overflow-y: auto; }
-.msg { padding: 10px 14px; border-radius: 14px; max-width: 85%; background: var(--card); }
-.yo { align-self: flex-end; background: var(--fg); color: var(--bg); }
+.msg { padding: 12px 16px; border-radius: 16px; max-width: 85%; background: var(--card); box-shadow: var(--shadow); }
+.yo { align-self: flex-end; background: linear-gradient(135deg, var(--orange), var(--coral)); color: #fff; box-shadow: none; }
 .pensando { opacity: .6; }
-.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px; color: #fff; }
+.badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 99px; margin-bottom: 6px; color: #fff; }
 .badge.local { background: var(--local); }
 .badge.nube { background: var(--nube); }
-.badge.error { background: #b03a2a; }
+.badge.error { background: #d93025; }
+.badge.aviso { background: var(--aviso); }
 details { margin-top: 6px; font-size: 13px; color: var(--muted); }
-code { white-space: pre-wrap; }
+summary { cursor: pointer; color: var(--orange); }
+code { white-space: pre-wrap; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
 .ejemplos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.ejemplo { font-size: 13px; border: 1px solid var(--muted); background: transparent; color: var(--fg); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
+.ejemplo { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 8px; padding: 6px 12px; cursor: pointer; text-align: left; }
+.ejemplo:hover { border-color: var(--orange); }
 form { display: flex; gap: 8px; }
-input { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--muted); background: var(--card); color: var(--fg); font-size: 16px; }
-form button { padding: 0 18px; border: 0; border-radius: 10px; background: var(--local); color: #fff; font-weight: 600; cursor: pointer; }
-footer { padding-top: 8px; }
+input { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; }
+input:focus { outline: 2px solid var(--amber); border-color: transparent; }
+form button, .aviso-card button {
+  font: inherit; font-weight: 500; padding: 0 20px; border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(135deg, var(--amber), var(--orange)); color: #1f1f1f;
+}
+footer { padding-top: 12px; }
 
 /* Citófono */
-.citofono main { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 24px; }
-.hablar { width: 200px; height: 200px; border-radius: 50%; border: 0; background: var(--local); color: #fff; font-size: 56px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-.hablar span { font-size: 18px; font-weight: 700; letter-spacing: 2px; }
-.hablar.activo { background: #b03a2a; animation: pulso 1s infinite; }
+.citofono main { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 28px; }
+.hablar {
+  width: 210px; height: 210px; border-radius: 50%; border: 0; cursor: pointer; color: #fff; font-size: 60px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, var(--amber), var(--orange) 55%, var(--coral));
+  box-shadow: 0 0 0 10px rgba(255,143,0,.15), 0 0 0 22px rgba(255,143,0,.07), 0 12px 30px rgba(244,81,30,.35);
+  transition: transform .15s;
+}
+.hablar:hover { transform: scale(1.03); }
+.hablar span { font-size: 16px; font-weight: 700; letter-spacing: 3px; }
+.hablar.activo { animation: pulso 1s infinite; background: radial-gradient(circle at 35% 30%, #ff7043, var(--coral) 60%, #c62828); }
 .hablar:disabled { cursor: default; }
 @keyframes pulso { 50% { transform: scale(1.06); } }
 .escucha { font-size: 20px; text-align: center; min-height: 1.5em; }
 #dialogo { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-.linea { background: var(--card); padding: 10px 14px; border-radius: 12px; }
-.linea.visita { color: var(--muted); }
-.privacidad { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-.privacidad span { font-size: 13px; padding: 4px 10px; border-radius: 99px; color: #fff; }
+.linea { background: var(--card); padding: 12px 16px; border-radius: 16px; box-shadow: var(--shadow); }
+.linea.visita { color: var(--muted); box-shadow: none; border: 1px dashed var(--line); }
+.privacidad { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.privacidad span { font-size: 13px; padding: 4px 12px; border-radius: 99px; color: #fff; }
 .privacidad .ok { background: var(--local); }
 .privacidad .warn { background: var(--nube); }
-footer a { color: var(--muted); }
-.qr { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.qr { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 10px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
 .qr canvas { border-radius: 8px; background: #fff; }
-.firma { font-size: 12px; color: var(--muted); }
-.idioma { position: absolute; top: 16px; right: 16px; font-size: 13px; color: var(--muted); }
-body { position: relative; }
-.residente { margin: 8px 0; }
+.stack { font-size: 12px; color: var(--muted); }
+.stack b { color: var(--orange); }
+
+/* Residente */
+.residente { margin: 10px 0; }
 .residente input { max-width: 220px; }
-.aviso-card { background: #fff4d6; color: #1d1d1b; padding: 12px; border-radius: 12px; margin: 6px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; animation: pulso 1s 3; }
-.aviso-card button { border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; background: var(--local); color: #fff; }
-.aviso-card button[data-ok="0"] { background: #8a8a85; }
-.badge.aviso { background: #c98a00; }
+.aviso-card {
+  background: linear-gradient(135deg, #fff3c4, #ffe0b2); color: #1f1f1f; padding: 14px 16px; border-radius: 16px; margin: 8px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: var(--shadow); animation: pulso 1s 3;
+}
+.aviso-card button { padding: 8px 16px; }
+.aviso-card button[data-ok="0"] { background: #e8eaed; }
+
+@media (max-width: 480px) { .hablar { width: 170px; height: 170px; font-size: 48px; } .msg { max-width: 95%; } }
