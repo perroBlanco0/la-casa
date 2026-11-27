@@ -1,4 +1,4 @@
-﻿import { initializeApp } from "firebase/app";
+import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from "firebase/ai";
 import { clasificar, enmascarar } from "./router.js";
@@ -36,7 +36,8 @@ const modelos = {
 // Prompts en inglés (mejor para Gemini Nano). Nombre y reglas del edificio vienen de Remote Config.
 export const contextoChat = ({ edificio, reglas }) =>
   `You are "La Casa", the assistant of the ${edificio}, a residential building in Santiago, Chile.
-Be brief and practical. Building rules:
+Be brief and practical. Only use the facts below; if something is not covered, say to ask the concierge desk. Never invent hours, phone numbers or names.
+Building rules:
 ${reglas}`;
 
 export const contextoCitofono = ({ edificio, reglas }) =>
