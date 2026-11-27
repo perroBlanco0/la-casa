@@ -28,8 +28,8 @@ const T = {
     noSR: "This browser has no speech recognition. Use Chrome.",
     preparing: "Preparing local AI",
     visitor: "Visitor",
-    onDevice: "🔒 Gemini Nano · on this device",
-    inCloud: "☁️ Gemini · Firebase AI Logic",
+    onDevice: '<span class="ms">lock</span> Gemini Nano · on this device',
+    inCloud: '<span class="ms">cloud</span> Gemini · Firebase AI Logic',
     why: "Why here?",
     stayed: "Nothing you said left this device.",
     sent: "Sent",
@@ -46,6 +46,8 @@ const T = {
     stats: (l, c, p) => `${l} on device · ${c} in cloud · ${p} characters never left`,
     error: "Error",
     other: "Español",
+    tabIntercom: "Intercom",
+    tabResident: "Resident",
     notifying: (d) => `🔔 Notifying apartment ${d}…`,
     noAnswer: "The resident didn't answer. Please check with the concierge desk.",
     comeIn: "The resident says you can come in. The door is opening.",
@@ -83,8 +85,8 @@ const T = {
     noSR: "Este navegador no tiene reconocimiento de voz. Use Chrome.",
     preparing: "Preparando IA local",
     visitor: "Visita",
-    onDevice: "🔒 Gemini Nano · en este equipo",
-    inCloud: "☁️ Gemini · Firebase AI Logic",
+    onDevice: '<span class="ms">lock</span> Gemini Nano · en este equipo',
+    inCloud: '<span class="ms">cloud</span> Gemini · Firebase AI Logic',
     why: "¿Por qué aquí?",
     stayed: "Nada de lo que dijo salió de este equipo.",
     sent: "Se envió",
@@ -101,6 +103,8 @@ const T = {
     stats: (l, c, p) => `${l} en el dispositivo · ${c} en la nube · ${p} caracteres que nunca salieron`,
     error: "Error",
     other: "English",
+    tabIntercom: "Citófono",
+    tabResident: "Residente",
     notifying: (d) => `🔔 Avisando al departamento ${d}…`,
     noAnswer: "El residente no contestó. Por favor consulte en conserjería.",
     comeIn: "El residente dice que puede pasar. La puerta se está abriendo.",
@@ -125,8 +129,8 @@ export function aplicarIdioma() {
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = t[el.dataset.i18nPh]));
   const a = document.createElement("a");
   a.className = "idioma";
-  a.textContent = t.other;
+  a.innerHTML = `<span class="ms">translate</span>${t.other}`;
   a.href = `${location.pathname}${lang === "es" ? "" : "?lang=es"}`;
-  document.body.prepend(a);
+  (document.querySelector(".appbar .tabs") ?? document.body).append(a);
   document.querySelectorAll("a[data-keep-lang]").forEach((l) => lang === "es" && (l.href += "?lang=es"));
 }

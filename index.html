@@ -3,31 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet" />
     <title>La Casa · Intercom</title>
   </head>
   <body class="citofono">
-    <header>
-      <h1 data-i18n="building"></h1>
-      <p class="sub" data-i18n="sub"></p>
-    </header>
-    <main>
-      <button id="hablar" class="hablar" aria-label="Talk">🎤<span data-i18n="talk"></span></button>
-      <p id="escucha" class="escucha" data-i18n="hint"></p>
-      <section id="dialogo"></section>
-    </main>
-    <footer>
-      <div id="privacidad" class="privacidad"></div>
-      <div class="qr">
-        <canvas id="qr"></canvas>
-        <p data-i18n="qr"></p>
+    <nav class="appbar">
+      <a class="marca" href="/" data-keep-lang><span class="ms">home</span>La Casa</a>
+      <div class="tabs">
+        <a href="/" data-keep-lang class="tab activo"><span class="ms">doorbell</span><span data-i18n="tabIntercom"></span></a>
+        <a href="/chat.html" data-keep-lang class="tab"><span class="ms">forum</span><span data-i18n="tabResident"></span></a>
       </div>
-      <p>
-        <a href="/chat.html" data-keep-lang data-i18n="chatLink"></a> ·
-        <a href="#" id="traza" data-i18n="trace"></a>
-      </p>
-      <p class="stack"><span data-i18n="by"></span> <b>Firebase AI Logic</b> · Gemini Nano · App Check · Firestore · Remote Config · Auth</p>
-    </footer>
+    </nav>
+    <div class="wrap">
+      <header>
+        <h1 data-i18n="building"></h1>
+        <p class="sub" data-i18n="sub"></p>
+      </header>
+      <main>
+        <button id="hablar" class="hablar" aria-label="Talk"><span class="ms grande">mic</span><span data-i18n="talk"></span></button>
+        <p id="escucha" class="escucha" data-i18n="hint"></p>
+        <section id="dialogo"></section>
+      </main>
+      <footer>
+        <div id="privacidad" class="privacidad"></div>
+        <div class="qr">
+          <canvas id="qr"></canvas>
+          <p data-i18n="qr"></p>
+        </div>
+        <p><a href="#" id="traza"><span class="ms">download</span> <span data-i18n="trace"></span></a></p>
+        <p class="stack"><span data-i18n="by"></span> <b>Firebase AI Logic</b> · Gemini Nano · App Check · Firestore · Remote Config · Auth</p>
+      </footer>
+    </div>
     <script type="module" src="/src/citofono.js"></script>
   </body>
 </html>

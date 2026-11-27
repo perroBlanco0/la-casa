@@ -3,10 +3,12 @@ import QRCode from "qrcode";
 import { estadoNano, prepararNano, preguntar, contextoCitofono, descargarTraza } from "./ai.js";
 import { config, detectarDepto, avisarResidente } from "./casa.js";
 import { t, speechLang, aplicarIdioma } from "./i18n.js";
+import { montarPanel, set as panel } from "./panel.js";
 
 aplicarIdioma();
+montarPanel();
 const cfg = config();
-cfg.then((c) => (document.querySelector("h1").textContent = `🏠 ${c.edificio}`));
+cfg.then((c) => (document.querySelector("h1").textContent = c.edificio));
 const $ = (s) => document.querySelector(s);
 const btn = $("#hablar");
 const escucha = $("#escucha");
@@ -94,6 +96,7 @@ btn.addEventListener("click", async () => {
     const c = await cfg;
     const r = await preguntar(texto, nano, contextoCitofono(c));
     const local = r.fuente === "ON_DEVICE";
+    panel("ai", `Last answer: ${local ? "on device" : "in cloud"} · ${r.ms} ms`);
     linea("ia", `
       <span class="badge ${local ? "local" : "nube"}">${local ? t.onDevice : t.inCloud} · ${r.ms} ms</span>
       <div>${esc(r.texto)}</div>
@@ -103,12 +106,13 @@ btn.addEventListener("click", async () => {
     const depto = detectarDepto(texto);
     // El aviso sale en paralelo mientras el citófono habla. Solo viaja el número de depto.
     const aviso = depto ? avisarResidente(depto, c.espera) : null;
+    if (depto) panel("firestore", `southamerica-west1 · notice sent to apt ${depto}`);
     await hablar(r.texto);
     if (aviso) {
       escucha.textContent = t.notifying(depto);
       const res = await aviso;
       const msg = !res ? t.noAnswer : res.estado === "aceptado" ? t.comeIn : t.notAvailable;
-      linea("ia", `<span class="badge aviso">🔔 ${t.resident} ${esc(depto)}</span><div>${msg}</div>`);
+      linea("ia", `<span class="badge aviso"><span class="ms">notifications</span> ${t.resident} ${esc(depto)}</span><div>${msg}</div>`);
       await hablar(msg);
     }
     escucha.textContent = t.again;

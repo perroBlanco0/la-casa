@@ -9,7 +9,9 @@ import { app } from "./ai.js";
 const db = getFirestore(app);
 // Reutiliza la sesión anónima si ya existe (otra pestaña del mismo navegador la comparte).
 const auth = getAuth(app);
-const sesion = auth.authStateReady().then(() => auth.currentUser || signInAnonymously(auth));
+export const sesion = auth.authStateReady().then(() => auth.currentUser || signInAnonymously(auth));
+export const usuario = () => auth.currentUser;
+export const estadoRC = () => rc.lastFetchStatus;
 
 const rc = getRemoteConfig(app);
 rc.settings.minimumFetchIntervalMillis = 60_000;

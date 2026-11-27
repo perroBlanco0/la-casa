@@ -10,20 +10,34 @@
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0 auto; max-width: 760px; padding: 16px; min-height: 100vh;
+  margin: 0; min-height: 100vh;
   font: 16px/1.5 Roboto, "Google Sans", system-ui, sans-serif;
-  background: var(--bg); color: var(--fg); display: flex; flex-direction: column; position: relative;
+  background: var(--bg); color: var(--fg);
 }
-body::before { /* franja con el degradado de Firebase */
-  content: ""; position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 10;
-  background: linear-gradient(90deg, var(--amber), var(--orange) 50%, var(--coral));
+.wrap { margin: 0 auto; max-width: 760px; padding: 16px; display: flex; flex-direction: column; min-height: calc(100vh - 56px); }
+
+/* Íconos Material Symbols de Google */
+.ms { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1;
+  display: inline-block; vertical-align: -4px; font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+
+/* Barra superior estilo consola de Firebase */
+.appbar {
+  position: sticky; top: 0; z-index: 20; height: 56px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--navy); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.25);
+  border-bottom: 3px solid; border-image: linear-gradient(90deg, var(--amber), var(--orange), var(--coral)) 1;
 }
-header { padding-top: 12px; }
-h1 { margin: 0; font-weight: 500; letter-spacing: -.5px; }
-h1::after { content: "La Casa"; display: block; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+.marca { color: #fff; text-decoration: none; font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.marca .ms { color: var(--amber); font-size: 26px; }
+.tabs { display: flex; align-items: center; gap: 4px; }
+.tab, .idioma { color: #c7d0dd; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 99px; display: flex; align-items: center; gap: 6px; }
+.tab:hover, .idioma:hover { background: rgba(255,255,255,.08); color: #fff; }
+.tab.activo { background: rgba(255,202,40,.16); color: var(--amber); }
+
+header { padding-top: 8px; }
+h1 { margin: 0; font-weight: 400; font-size: 28px; letter-spacing: -.3px; }
 a { color: var(--orange); }
 .sub, #estado, footer { color: var(--muted); font-size: 14px; }
-.idioma { position: absolute; top: 20px; right: 16px; font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; background: var(--card); }
 
 /* Chat */
 #chat { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 0; overflow-y: auto; }
@@ -88,3 +102,22 @@ footer { padding-top: 12px; }
 .aviso-card button[data-ok="0"] { background: #e8eaed; }
 
 @media (max-width: 480px) { .hablar { width: 170px; height: 170px; font-size: 48px; } .msg { max-width: 95%; } }
+
+/* Panel "Under the hood" (look de consola Firebase) */
+.panel { margin: 16px 0; background: var(--card); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.panel summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 500; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+.panel summary::-webkit-details-marker { display: none; }
+.panel summary small { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); }
+.panel ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.panel li { display: grid; grid-template-columns: 28px 150px 1fr 12px; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.panel li:last-child { border-bottom: 0; }
+.panel li .ms { color: var(--orange); }
+.panel li .estado { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel .dot { width: 10px; height: 10px; border-radius: 50%; background: #bdc1c6; }
+.panel li.ok .dot { background: #34a853; }
+.panel li.warn .dot { background: #fbbc04; }
+.panel li.err .dot { background: #ea4335; }
+.hablar .grande { font-size: 72px; color: #fff; }
+.residente { display: flex; align-items: center; gap: 8px; }
+form button .ms { font-size: 22px; }
+@media (max-width: 480px) { .tab span:not(.ms), .idioma { font-size: 0; } .tab .ms, .idioma .ms { font-size: 22px; } .panel li { grid-template-columns: 24px 1fr 12px; } .panel li .estado { grid-column: 2; } }

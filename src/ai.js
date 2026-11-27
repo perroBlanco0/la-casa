@@ -19,11 +19,11 @@ export const app = initializeApp(firebaseConfig);
 
 // App Check con reCAPTCHA Enterprise (clave de sitio pública; localhost está en la lista de dominios).
 const recaptchaKey = env.VITE_RECAPTCHA_KEY;
-if (recaptchaKey) {
-  // En Codespaces (dominio no registrado en reCAPTCHA) se usa un token de depuración registrado en la consola.
-  if (env.DEV && env.VITE_APPCHECK_DEBUG_TOKEN) self.FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN;
-  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaKey), isTokenAutoRefreshEnabled: true });
-}
+// En Codespaces (dominio no registrado en reCAPTCHA) se usa un token de depuración registrado en la consola.
+if (recaptchaKey && env.DEV && env.VITE_APPCHECK_DEBUG_TOKEN) self.FIREBASE_APPCHECK_DEBUG_TOKEN = env.VITE_APPCHECK_DEBUG_TOKEN;
+export const appCheck = recaptchaKey
+  ? initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaKey), isTokenAutoRefreshEnabled: true })
+  : null;
 
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 

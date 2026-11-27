@@ -2,8 +2,10 @@ import "./style.css";
 import { estadoNano, prepararNano, preguntar, descargarTraza, contextoChat } from "./ai.js";
 import { config, escucharAvisos, responderAviso } from "./casa.js";
 import { t, aplicarIdioma } from "./i18n.js";
+import { montarPanel, set as panel } from "./panel.js";
 
 aplicarIdioma();
+montarPanel();
 const cfg = config();
 const $ = (s) => document.querySelector(s);
 const chat = $("#chat");
@@ -49,6 +51,7 @@ form.addEventListener("submit", async (e) => {
   try {
     const r = await preguntar(texto, nano, contextoChat(await cfg));
     const local = r.fuente === "ON_DEVICE";
+    panel("ai", `Last answer: ${local ? "on device" : "in cloud"} · ${r.ms} ms`);
     stats[local ? "local" : "nube"]++;
     if (local) stats.caracteresProtegidos += r.original.length;
     else if (r.enviado !== r.original) stats.caracteresProtegidos += r.original.length - r.enviado.length;
@@ -81,10 +84,11 @@ $("#residente").addEventListener("submit", async (e) => {
   if (!depto) return;
   dejarDeEscuchar?.();
   $("#avisos").innerHTML = `<p class="sub">${t.listening2(esc(depto))}</p>`;
+  panel("firestore", `southamerica-west1 · listening apt ${depto}`);
   dejarDeEscuchar = await escucharAvisos(depto, (id) => {
     const card = document.createElement("div");
     card.className = "aviso-card";
-    card.innerHTML = `<b>🔔 ${t.visitorAt}</b>
+    card.innerHTML = `<b><span class="ms">doorbell</span> ${t.visitorAt}</b>
       <div><button data-ok="1">${t.letIn}</button> <button data-ok="0">${t.decline}</button></div>`;
     card.querySelectorAll("button").forEach((b) => b.addEventListener("click", async () => {
       await responderAviso(id, b.dataset.ok === "1");
